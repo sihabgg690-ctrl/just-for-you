@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ff9a9e, #ffc3a0);
+  overflow: hidden;
+}
+
+/* CONTAINER */
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: white;
+}
+
+/* TITLE */
+h1 {
+  font-size: 2.5em;
+  text-shadow: 0 0 15px white;
+}
+
+/* BUTTON */
+button {
+  padding: 12px 22px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 20px #ff4d6d;
+}
+
+.no {
+  background: white;
+}
+
+/* STICKERS FLOATING */
+.sticker {
+  position: fixed;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* CURSOR SPARK */
+.spark {
+  position: fixed;
+  pointer-events: none;
+  font-size: 14px;
+  animation: fade 1s linear forwards;
+}
+
+@keyframes fade {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+/* PAGE */
+.page { display: none; }
+.active { display: flex; }
+
+/* CARD */
+.card {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="container active">
+  <h1>Will you be my girlfriend? 🥺💖</h1>
+  <button class="yes" onclick="nextPage()">Yes I do 💕</button>
+  <button class="no" id="noBtn">No, leave me alone 😭</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="container page">
+  <div class="card">
+    <h2>Our Cute Date 💞</h2>
+    <input type="date" id="date"><br><br>
+    <input type="time" id="time"><br><br>
+
+    <select id="activity">
+      <option>Pizza 🍕</option>
+      <option>Movie 🎬</option>
+      <option>Walk 🌆</option>
+    </select><br><br>
+
+    <button class="yes" onclick="save()">Continue 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="container page">
+  <div class="card" id="result"></div>
+</div>
+
+<script>
+// PAGE SWITCH
+function nextPage() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+// NO BUTTON RUN AWAY
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// SAVE
+function save() {
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const activity = document.getElementById("activity").value;
+
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+
+  document.getElementById("result").innerHTML = `
+    <h2>YAY 💖</h2>
+    <p>Date: ${date}</p>
+    <p>Time: ${time}</p>
+    <p>Activity: ${activity}</p>
+    <p>I'm so happy 🥺💕</p>
+  `;
+}
+
+// FLOATING STICKERS (emoji hujan)
+const emojis = ["💖","🌸","✨","🐻","🍓","🫶","💕","🎀"];
+
+setInterval(() => {
+  const sticker = document.createElement("div");
+  sticker.className = "sticker";
+  sticker.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  sticker.style.left = Math.random()*100 + "vw";
+  sticker.style.animationDuration = (Math.random()*3+2) + "s";
+  document.body.appendChild(sticker);
+
+  setTimeout(() => sticker.remove(), 5000);
+}, 300);
+
+// CURSOR SPARKLES
+document.addEventListener("mousemove", e => {
+  const spark = document.createElement("div");
+  spark.className = "spark";
+  spark.innerHTML = "✨";
+  spark.style.left = e.clientX + "px";
+  spark.style.top = e.clientY + "px";
+  document.body.appendChild(spark);
+
+  setTimeout(() => spark.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
